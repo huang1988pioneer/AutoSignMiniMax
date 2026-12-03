@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T01:58:13.836Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/47013542736",
+  "generatedAt": "2026-12-03T16:12:48.084Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/47138037918",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -8,8 +8,8 @@
       "name": "huang1988pioneer",
       "label": "huang1988pioneer",
       "status": "checked_in",
-      "streak": 40,
-      "lastCheckInDate": "2026-12-03",
+      "streak": 41,
+      "lastCheckInDate": "2026-12-04",
       "checkInDates": [
         "2026-09-19",
         "2026-09-20",
@@ -79,20 +79,21 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 5,
-      "finishedAt": "2026-12-03T01:57:00.050Z"
+      "finishedAt": "2026-12-03T16:11:24.282Z"
     },
     {
       "account": 2,
       "name": "abuhg17",
       "label": "abuhg17",
       "status": "checked_in",
-      "streak": 40,
-      "lastCheckInDate": "2026-12-03",
+      "streak": 41,
+      "lastCheckInDate": "2026-12-04",
       "checkInDates": [
         "2026-09-19",
         "2026-09-20",
@@ -162,20 +163,21 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 5,
-      "finishedAt": "2026-12-03T01:58:00.906Z"
+      "finishedAt": "2026-12-03T16:12:00.780Z"
     },
     {
       "account": 3,
       "name": "goldshoot0720",
       "label": "goldshoot0720",
       "status": "checked_in",
-      "streak": 40,
-      "lastCheckInDate": "2026-12-03",
+      "streak": 41,
+      "lastCheckInDate": "2026-12-04",
       "checkInDates": [
         "2026-09-19",
         "2026-09-20",
@@ -249,20 +251,21 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "currentPoints": 16800,
       "remainingCredits": 16800,
       "siteStreak": 6,
-      "finishedAt": "2026-12-03T01:56:51.805Z"
+      "finishedAt": "2026-12-03T16:12:08.964Z"
     },
     {
       "account": 4,
       "name": "chbondg2",
       "label": "chbondg2",
       "status": "checked_in",
-      "streak": 40,
-      "lastCheckInDate": "2026-12-03",
+      "streak": 41,
+      "lastCheckInDate": "2026-12-04",
       "checkInDates": [
         "2026-09-27",
         "2026-09-28",
@@ -324,20 +327,21 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 5,
-      "finishedAt": "2026-12-03T01:57:15.819Z"
+      "finishedAt": "2026-12-03T16:12:31.609Z"
     },
     {
       "account": 5,
       "name": "feng33feng35feng3",
       "label": "feng33feng35feng3",
       "status": "checked_in",
-      "streak": 40,
-      "lastCheckInDate": "2026-12-03",
+      "streak": 41,
+      "lastCheckInDate": "2026-12-04",
       "checkInDates": [
         "2026-09-27",
         "2026-09-28",
@@ -402,20 +406,21 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 5,
-      "finishedAt": "2026-12-03T01:56:59.212Z"
+      "finishedAt": "2026-12-03T16:12:34.491Z"
     },
     {
       "account": 6,
       "name": "fengtuprinfo",
       "label": "fengtuprinfo",
       "status": "checked_in",
-      "streak": 40,
-      "lastCheckInDate": "2026-12-03",
+      "streak": 41,
+      "lastCheckInDate": "2026-12-04",
       "checkInDates": [
         "2026-09-27",
         "2026-09-28",
@@ -480,12 +485,13 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-02",
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-04"
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 5,
-      "finishedAt": "2026-12-03T01:57:40.490Z"
+      "finishedAt": "2026-12-03T16:12:29.526Z"
     },
     {
       "account": 7,
@@ -544,8 +550,8 @@
   "streakSource": "recorded_check_ins",
   "summary": {
     "recorded": 10,
-    "max": 40,
+    "max": 41,
     "min": 0,
-    "average": 24
+    "average": 24.6
   }
 }
