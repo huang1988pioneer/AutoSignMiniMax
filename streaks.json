@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T02:26:00.886Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/47247981331",
+  "generatedAt": "2026-12-04T04:50:50.949Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/47262817052",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -85,13 +85,13 @@
       "currentPoints": 16800,
       "remainingCredits": 16800,
       "siteStreak": 6,
-      "finishedAt": "2026-12-04T02:15:39.569Z"
+      "finishedAt": "2026-12-04T04:39:14.400Z"
     },
     {
       "account": 2,
-      "name": "account-2",
-      "label": "account-2",
-      "status": "skipped",
+      "name": "abuhg17",
+      "label": "abuhg17",
+      "status": "failed",
       "streak": 41,
       "lastCheckInDate": "2026-12-04",
       "checkInDates": [
@@ -166,10 +166,10 @@
         "2026-12-03",
         "2026-12-04"
       ],
-      "currentPoints": null,
-      "remainingCredits": null,
-      "siteStreak": null,
-      "finishedAt": null
+      "currentPoints": 16400,
+      "remainingCredits": 16400,
+      "siteStreak": 5,
+      "finishedAt": "2026-12-04T04:40:49.642Z"
     },
     {
       "account": 3,
@@ -257,7 +257,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-04T02:14:58.680Z"
+      "finishedAt": "2026-12-04T04:40:10.175Z"
     },
     {
       "account": 4,
@@ -333,13 +333,13 @@
       "currentPoints": 16800,
       "remainingCredits": 16800,
       "siteStreak": 6,
-      "finishedAt": "2026-12-04T02:14:59.348Z"
+      "finishedAt": "2026-12-04T04:39:55.178Z"
     },
     {
       "account": 5,
-      "name": "feng33feng35feng3",
-      "label": "feng33feng35feng3",
-      "status": "checked_in",
+      "name": "account-5",
+      "label": "account-5",
+      "status": "skipped",
       "streak": 41,
       "lastCheckInDate": "2026-12-04",
       "checkInDates": [
@@ -409,10 +409,10 @@
         "2026-12-03",
         "2026-12-04"
       ],
-      "currentPoints": 16800,
-      "remainingCredits": 16800,
-      "siteStreak": 6,
-      "finishedAt": "2026-12-04T02:14:49.580Z"
+      "currentPoints": null,
+      "remainingCredits": null,
+      "siteStreak": null,
+      "finishedAt": null
     },
     {
       "account": 6,
@@ -491,7 +491,7 @@
       "currentPoints": 16800,
       "remainingCredits": 16800,
       "siteStreak": 6,
-      "finishedAt": "2026-12-04T02:15:41.436Z"
+      "finishedAt": "2026-12-04T04:40:08.482Z"
     },
     {
       "account": 7,
