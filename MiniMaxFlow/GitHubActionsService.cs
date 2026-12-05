@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
@@ -138,7 +139,6 @@ internal sealed class GitHubActionsService
         {
             StartInfo = new ProcessStartInfo
             {
-                FileName = "gh",
                 UseShellExecute = false,
                 RedirectStandardInput = input is not null,
                 RedirectStandardOutput = true,
@@ -147,7 +147,7 @@ internal sealed class GitHubActionsService
             },
         };
         foreach (var argument in arguments) process.StartInfo.ArgumentList.Add(argument);
-        if (!process.Start()) throw new InvalidOperationException("無法啟動 GitHub CLI（gh）。");
+        StartGh(process);
 
         if (input is not null)
         {
@@ -166,15 +166,41 @@ internal sealed class GitHubActionsService
         var reason = string.IsNullOrWhiteSpace(error) ? output : error;
         reason = reason.Trim();
         if (reason.Length > 1_000) reason = reason[..1_000] + "…";
-        if (reason.Contains("Failed to log in", StringComparison.OrdinalIgnoreCase) ||
+        if (process.ExitCode == 4 ||
+            reason.Contains("Failed to log in", StringComparison.OrdinalIgnoreCase) ||
             reason.Contains("not logged into", StringComparison.OrdinalIgnoreCase) ||
             reason.Contains("Bad credentials", StringComparison.OrdinalIgnoreCase) ||
             reason.Contains("HTTP 401", StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidOperationException(
-                "GitHub CLI 尚未登入或登入已過期。請在 PowerShell 執行 gh auth login -h github.com，完成後再同步。");
+                "GitHub CLI 尚未登入或登入已過期。請在終端機執行 gh auth login -h github.com，完成後再試一次。");
         }
         throw new GitHubCommandException($"GitHub CLI 執行失敗：{reason}", IsTransientNetworkFailure(reason));
+    }
+
+    private static void StartGh(Process process)
+    {
+        string[] candidates = OperatingSystem.IsMacOS()
+            ? ["gh", "/opt/homebrew/bin/gh", "/usr/local/bin/gh"]
+            : ["gh"];
+        foreach (var candidate in candidates)
+        {
+            process.StartInfo.FileName = candidate;
+            try
+            {
+                if (process.Start()) return;
+                throw new InvalidOperationException("無法啟動 GitHub CLI（gh）。");
+            }
+            catch (Win32Exception exception) when (exception.NativeErrorCode == 2)
+            {
+                // Finder may omit Homebrew from PATH. Try the next install location.
+            }
+        }
+
+        var hint = OperatingSystem.IsMacOS()
+            ? "請在終端機執行 brew install gh 安裝後再試一次。"
+            : "請安裝 GitHub CLI，並確認 gh 所在的目錄已加入 PATH，再重新開啟應用程式。";
+        throw new InvalidOperationException($"找不到 GitHub CLI（gh）。{hint}");
     }
 
     private static async Task<string> RunGhCoreAsync(string? input, IReadOnlyList<string> arguments)
