@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-05T07:55:33.900Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/47495614606",
+  "generatedAt": "2026-12-05T09:53:05.718Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/47502011278",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
       "account": 1,
       "name": "huang1988pioneer",
       "label": "huang1988pioneer",
-      "status": "failed",
+      "status": "checked_in",
       "streak": 42,
       "lastCheckInDate": "2026-12-05",
       "checkInDates": [
@@ -83,10 +83,10 @@
         "2026-12-04",
         "2026-12-05"
       ],
-      "currentPoints": 16400,
-      "remainingCredits": 16400,
-      "siteStreak": 6,
-      "finishedAt": "2026-12-05T07:55:13.892Z"
+      "currentPoints": 17400,
+      "remainingCredits": 17400,
+      "siteStreak": 7,
+      "finishedAt": "2026-12-05T09:51:50.250Z"
     },
     {
       "account": 2,
@@ -171,7 +171,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-05T07:54:05.017Z"
+      "finishedAt": "2026-12-05T09:51:55.376Z"
     },
     {
       "account": 3,
@@ -260,7 +260,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 1,
-      "finishedAt": "2026-12-05T07:54:14.148Z"
+      "finishedAt": "2026-12-05T09:52:12.336Z"
     },
     {
       "account": 4,
@@ -337,7 +337,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-05T07:54:27.406Z"
+      "finishedAt": "2026-12-05T09:52:25.004Z"
     },
     {
       "account": 5,
@@ -417,7 +417,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-05T07:54:54.362Z"
+      "finishedAt": "2026-12-05T09:52:10.455Z"
     },
     {
       "account": 6,
@@ -497,7 +497,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-05T07:55:21.012Z"
+      "finishedAt": "2026-12-05T09:52:48.749Z"
     },
     {
       "account": 7,
