@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T05:04:56.004Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/47481097729",
+  "generatedAt": "2026-12-05T07:55:33.900Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/47495614606",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -86,7 +86,7 @@
       "currentPoints": 16400,
       "remainingCredits": 16400,
       "siteStreak": 6,
-      "finishedAt": "2026-12-05T05:04:41.875Z"
+      "finishedAt": "2026-12-05T07:55:13.892Z"
     },
     {
       "account": 2,
@@ -171,13 +171,13 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-05T05:03:36.170Z"
+      "finishedAt": "2026-12-05T07:54:05.017Z"
     },
     {
       "account": 3,
       "name": "goldshoot0720",
       "label": "goldshoot0720",
-      "status": "failed",
+      "status": "checked_in",
       "streak": 42,
       "lastCheckInDate": "2026-12-05",
       "checkInDates": [
@@ -257,10 +257,10 @@
         "2026-12-04",
         "2026-12-05"
       ],
-      "currentPoints": 17000,
-      "remainingCredits": 17000,
-      "siteStreak": 0,
-      "finishedAt": "2026-12-05T05:04:24.920Z"
+      "currentPoints": 17400,
+      "remainingCredits": 17400,
+      "siteStreak": 1,
+      "finishedAt": "2026-12-05T07:54:14.148Z"
     },
     {
       "account": 4,
@@ -337,7 +337,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-05T05:04:11.044Z"
+      "finishedAt": "2026-12-05T07:54:27.406Z"
     },
     {
       "account": 5,
@@ -417,7 +417,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-05T05:04:33.241Z"
+      "finishedAt": "2026-12-05T07:54:54.362Z"
     },
     {
       "account": 6,
@@ -497,7 +497,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 7,
-      "finishedAt": "2026-12-05T05:04:00.553Z"
+      "finishedAt": "2026-12-05T07:55:21.012Z"
     },
     {
       "account": 7,
