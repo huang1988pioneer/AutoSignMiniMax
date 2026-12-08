@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T11:19:50.126Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/48044590712",
+  "generatedAt": "2026-12-08T12:08:57.455Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/48053808153",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -89,7 +89,7 @@
       "currentPoints": 16800,
       "remainingCredits": 16800,
       "siteStreak": 3,
-      "finishedAt": "2026-12-08T11:17:33.359Z"
+      "finishedAt": "2026-12-08T12:08:03.571Z"
     },
     {
       "account": 2,
@@ -177,7 +177,7 @@
       "currentPoints": 16800,
       "remainingCredits": 16800,
       "siteStreak": 3,
-      "finishedAt": "2026-12-08T11:17:51.947Z"
+      "finishedAt": "2026-12-08T12:07:40.786Z"
     },
     {
       "account": 3,
@@ -269,7 +269,7 @@
       "currentPoints": 17400,
       "remainingCredits": 17400,
       "siteStreak": 4,
-      "finishedAt": "2026-12-08T11:17:39.489Z"
+      "finishedAt": "2026-12-08T12:08:40.922Z"
     },
     {
       "account": 4,
@@ -349,13 +349,13 @@
       "currentPoints": 16800,
       "remainingCredits": 16800,
       "siteStreak": 3,
-      "finishedAt": "2026-12-08T11:18:24.083Z"
+      "finishedAt": "2026-12-08T12:08:17.310Z"
     },
     {
       "account": 5,
       "name": "feng33feng35feng3",
       "label": "feng33feng35feng3",
-      "status": "failed",
+      "status": "checked_in",
       "streak": 45,
       "lastCheckInDate": "2026-12-08",
       "checkInDates": [
@@ -429,10 +429,10 @@
         "2026-12-07",
         "2026-12-08"
       ],
-      "currentPoints": 16400,
-      "remainingCredits": 16400,
-      "siteStreak": 2,
-      "finishedAt": "2026-12-08T11:19:35.794Z"
+      "currentPoints": 16800,
+      "remainingCredits": 16800,
+      "siteStreak": 3,
+      "finishedAt": "2026-12-08T12:08:15.952Z"
     },
     {
       "account": 6,
@@ -515,7 +515,7 @@
       "currentPoints": 16800,
       "remainingCredits": 16800,
       "siteStreak": 3,
-      "finishedAt": "2026-12-08T11:18:11.995Z"
+      "finishedAt": "2026-12-08T12:08:30.588Z"
     },
     {
       "account": 7,
