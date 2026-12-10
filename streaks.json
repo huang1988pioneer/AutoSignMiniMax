@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T18:50:37.339Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/48375455873",
+  "generatedAt": "2026-12-10T10:03:05.811Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/48511150471",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -90,14 +90,14 @@
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
-      "siteStreak": 4,
-      "finishedAt": "2026-12-09T18:48:46.764Z"
+      "siteStreak": 5,
+      "finishedAt": "2026-12-10T10:01:27.429Z"
     },
     {
       "account": 2,
       "name": "abuhg17",
       "label": "abuhg17",
-      "status": "checked_in",
+      "status": "failed",
       "streak": 47,
       "lastCheckInDate": "2026-12-10",
       "checkInDates": [
@@ -178,10 +178,10 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 17400,
-      "remainingCredits": 17400,
+      "currentPoints": 17000,
+      "remainingCredits": 17000,
       "siteStreak": 4,
-      "finishedAt": "2026-12-09T18:49:32.747Z"
+      "finishedAt": "2026-12-10T10:02:50.866Z"
     },
     {
       "account": 3,
@@ -272,10 +272,10 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 17400,
-      "remainingCredits": 17400,
-      "siteStreak": 5,
-      "finishedAt": "2026-12-09T18:49:41.716Z"
+      "currentPoints": 16800,
+      "remainingCredits": 16800,
+      "siteStreak": 6,
+      "finishedAt": "2026-12-10T10:01:30.767Z"
     },
     {
       "account": 4,
@@ -356,8 +356,8 @@
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
-      "siteStreak": 4,
-      "finishedAt": "2026-12-09T18:50:03.877Z"
+      "siteStreak": 5,
+      "finishedAt": "2026-12-10T10:01:59.664Z"
     },
     {
       "account": 5,
@@ -441,8 +441,8 @@
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
-      "siteStreak": 4,
-      "finishedAt": "2026-12-09T18:49:54.765Z"
+      "siteStreak": 5,
+      "finishedAt": "2026-12-10T10:02:04.729Z"
     },
     {
       "account": 6,
@@ -526,8 +526,8 @@
       ],
       "currentPoints": 17400,
       "remainingCredits": 17400,
-      "siteStreak": 4,
-      "finishedAt": "2026-12-09T18:50:22.034Z"
+      "siteStreak": 5,
+      "finishedAt": "2026-12-10T10:02:05.067Z"
     },
     {
       "account": 7,
