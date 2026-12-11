@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-10T18:04:14.854Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/48608241973",
+  "generatedAt": "2026-12-11T06:28:02.812Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/48727034385",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
       "account": 1,
       "name": "huang1988pioneer",
       "label": "huang1988pioneer",
-      "status": "checked_in",
+      "status": "failed",
       "streak": 48,
       "lastCheckInDate": "2026-12-11",
       "checkInDates": [
@@ -89,10 +89,10 @@
         "2026-12-10",
         "2026-12-11"
       ],
-      "currentPoints": 17400,
-      "remainingCredits": 17400,
-      "siteStreak": 5,
-      "finishedAt": "2026-12-10T18:02:19.464Z"
+      "currentPoints": 16400,
+      "remainingCredits": 16400,
+      "siteStreak": null,
+      "finishedAt": "2026-12-11T06:27:00.948Z"
     },
     {
       "account": 2,
@@ -179,10 +179,10 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 17400,
-      "remainingCredits": 17400,
-      "siteStreak": 5,
-      "finishedAt": "2026-12-10T18:02:27.430Z"
+      "currentPoints": 16400,
+      "remainingCredits": 16400,
+      "siteStreak": null,
+      "finishedAt": "2026-12-11T06:26:54.120Z"
     },
     {
       "account": 3,
@@ -273,16 +273,16 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 16578.496,
-      "remainingCredits": 16578.496,
+      "currentPoints": 16400,
+      "remainingCredits": 16400,
       "siteStreak": null,
-      "finishedAt": "2026-12-10T18:03:14.662Z"
+      "finishedAt": "2026-12-11T06:27:23.889Z"
     },
     {
       "account": 4,
       "name": "chbondg2",
       "label": "chbondg2",
-      "status": "checked_in",
+      "status": "failed",
       "streak": 48,
       "lastCheckInDate": "2026-12-11",
       "checkInDates": [
@@ -356,10 +356,10 @@
         "2026-12-10",
         "2026-12-11"
       ],
-      "currentPoints": 17400,
-      "remainingCredits": 17400,
-      "siteStreak": 5,
-      "finishedAt": "2026-12-10T18:03:35.644Z"
+      "currentPoints": 16400,
+      "remainingCredits": 16400,
+      "siteStreak": null,
+      "finishedAt": "2026-12-11T06:27:52.003Z"
     },
     {
       "account": 5,
@@ -441,10 +441,10 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 17400,
-      "remainingCredits": 17400,
+      "currentPoints": 16400,
+      "remainingCredits": 16400,
       "siteStreak": null,
-      "finishedAt": "2026-12-10T18:03:15.324Z"
+      "finishedAt": "2026-12-11T06:27:33.994Z"
     },
     {
       "account": 6,
@@ -526,10 +526,10 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 17400,
-      "remainingCredits": 17400,
+      "currentPoints": 16400,
+      "remainingCredits": 16400,
       "siteStreak": null,
-      "finishedAt": "2026-12-10T18:03:59.796Z"
+      "finishedAt": "2026-12-11T06:27:47.303Z"
     },
     {
       "account": 7,
