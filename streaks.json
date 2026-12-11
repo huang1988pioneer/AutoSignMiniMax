@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T12:59:38.162Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/48783166421",
+  "generatedAt": "2026-12-11T16:01:43.160Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/48809543974",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -92,14 +92,14 @@
       "currentPoints": 16400,
       "remainingCredits": 16400,
       "siteStreak": null,
-      "finishedAt": "2026-12-11T12:58:22.261Z"
+      "finishedAt": "2026-12-11T16:00:05.611Z"
     },
     {
       "account": 2,
       "name": "abuhg17",
       "label": "abuhg17",
       "status": "failed",
-      "streak": 47,
+      "streak": 0,
       "lastCheckInDate": "2026-12-10",
       "checkInDates": [
         "2026-09-19",
@@ -182,14 +182,14 @@
       "currentPoints": 16400,
       "remainingCredits": 16400,
       "siteStreak": null,
-      "finishedAt": "2026-12-11T12:58:08.893Z"
+      "finishedAt": "2026-12-11T16:00:46.161Z"
     },
     {
       "account": 3,
       "name": "goldshoot0720",
       "label": "goldshoot0720",
       "status": "failed",
-      "streak": 47,
+      "streak": 0,
       "lastCheckInDate": "2026-12-10",
       "checkInDates": [
         "2026-09-19",
@@ -276,7 +276,7 @@
       "currentPoints": 16130.609,
       "remainingCredits": 16130.609,
       "siteStreak": null,
-      "finishedAt": "2026-12-11T12:58:52.559Z"
+      "finishedAt": "2026-12-11T16:00:54.320Z"
     },
     {
       "account": 4,
@@ -359,14 +359,14 @@
       "currentPoints": 16400,
       "remainingCredits": 16400,
       "siteStreak": null,
-      "finishedAt": "2026-12-11T12:58:36.411Z"
+      "finishedAt": "2026-12-11T16:00:57.866Z"
     },
     {
       "account": 5,
       "name": "feng33feng35feng3",
       "label": "feng33feng35feng3",
       "status": "failed",
-      "streak": 47,
+      "streak": 0,
       "lastCheckInDate": "2026-12-10",
       "checkInDates": [
         "2026-09-27",
@@ -444,14 +444,14 @@
       "currentPoints": 16400,
       "remainingCredits": 16400,
       "siteStreak": null,
-      "finishedAt": "2026-12-11T12:59:12.687Z"
+      "finishedAt": "2026-12-11T16:01:17.558Z"
     },
     {
       "account": 6,
       "name": "fengtuprinfo",
       "label": "fengtuprinfo",
       "status": "failed",
-      "streak": 47,
+      "streak": 0,
       "lastCheckInDate": "2026-12-10",
       "checkInDates": [
         "2026-09-27",
@@ -529,7 +529,7 @@
       "currentPoints": 16400,
       "remainingCredits": 16400,
       "siteStreak": null,
-      "finishedAt": "2026-12-11T12:59:27.209Z"
+      "finishedAt": "2026-12-11T16:01:28.729Z"
     },
     {
       "account": 7,
@@ -590,6 +590,6 @@
     "recorded": 10,
     "max": 48,
     "min": 0,
-    "average": 28.4
+    "average": 9.6
   }
 }
