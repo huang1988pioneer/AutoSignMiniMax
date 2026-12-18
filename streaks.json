@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T11:02:19.468Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/50280134351",
+  "generatedAt": "2026-12-18T16:39:23.147Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/50339721558",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -89,10 +89,10 @@
         "2026-12-10",
         "2026-12-11"
       ],
-      "currentPoints": 6042.299,
-      "remainingCredits": 6042.299,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T11:00:59.738Z"
+      "finishedAt": "2026-12-18T16:38:37.448Z"
     },
     {
       "account": 2,
@@ -182,7 +182,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T11:01:24.877Z"
+      "finishedAt": "2026-12-18T16:38:35.532Z"
     },
     {
       "account": 3,
@@ -276,7 +276,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T11:01:35.426Z"
+      "finishedAt": "2026-12-18T16:38:45.263Z"
     },
     {
       "account": 4,
@@ -356,10 +356,10 @@
         "2026-12-10",
         "2026-12-11"
       ],
-      "currentPoints": 12400,
-      "remainingCredits": 12400,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T11:01:37.323Z"
+      "finishedAt": "2026-12-18T16:38:37.577Z"
     },
     {
       "account": 5,
@@ -441,10 +441,10 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 12400,
-      "remainingCredits": 12400,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T11:01:37.667Z"
+      "finishedAt": "2026-12-18T16:38:34.053Z"
     },
     {
       "account": 6,
@@ -529,20 +529,20 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T11:01:56.915Z"
+      "finishedAt": "2026-12-18T16:38:58.911Z"
     },
     {
       "account": 7,
-      "name": "account-7",
-      "label": "account-7",
-      "status": "skipped",
+      "name": "samafengtu",
+      "label": "samafengtu",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
-      "currentPoints": null,
-      "remainingCredits": null,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:39:03.792Z"
     },
     {
       "account": 8,
@@ -571,6 +571,97 @@
       "finishedAt": null
     },
     {
+      "account": 10,
+      "name": "account-10",
+      "label": "account-10",
+      "status": "skipped",
+      "streak": 0,
+      "lastCheckInDate": null,
+      "checkInDates": [],
+      "currentPoints": null,
+      "remainingCredits": null,
+      "siteStreak": null,
+      "finishedAt": null
+    },
+    {
+      "account": 11,
+      "name": "account-11",
+      "label": "account-11",
+      "status": "skipped",
+      "streak": 0,
+      "lastCheckInDate": null,
+      "checkInDates": [],
+      "currentPoints": null,
+      "remainingCredits": null,
+      "siteStreak": null,
+      "finishedAt": null
+    },
+    {
+      "account": 12,
+      "name": "account-12",
+      "label": "account-12",
+      "status": "skipped",
+      "streak": 0,
+      "lastCheckInDate": null,
+      "checkInDates": [],
+      "currentPoints": null,
+      "remainingCredits": null,
+      "siteStreak": null,
+      "finishedAt": null
+    },
+    {
+      "account": 13,
+      "name": "account-13",
+      "label": "account-13",
+      "status": "skipped",
+      "streak": 0,
+      "lastCheckInDate": null,
+      "checkInDates": [],
+      "currentPoints": null,
+      "remainingCredits": null,
+      "siteStreak": null,
+      "finishedAt": null
+    },
+    {
+      "account": 14,
+      "name": "account-14",
+      "label": "account-14",
+      "status": "skipped",
+      "streak": 0,
+      "lastCheckInDate": null,
+      "checkInDates": [],
+      "currentPoints": null,
+      "remainingCredits": null,
+      "siteStreak": null,
+      "finishedAt": null
+    },
+    {
+      "account": 15,
+      "name": "account-15",
+      "label": "account-15",
+      "status": "skipped",
+      "streak": 0,
+      "lastCheckInDate": null,
+      "checkInDates": [],
+      "currentPoints": null,
+      "remainingCredits": null,
+      "siteStreak": null,
+      "finishedAt": null
+    },
+    {
+      "account": 16,
+      "name": "account-16",
+      "label": "account-16",
+      "status": "skipped",
+      "streak": 0,
+      "lastCheckInDate": null,
+      "checkInDates": [],
+      "currentPoints": null,
+      "remainingCredits": null,
+      "siteStreak": null,
+      "finishedAt": null
+    },
+    {
       "account": 33,
       "name": "account-33",
       "label": "account-33",
@@ -587,7 +678,7 @@
   "timeZone": "Asia/Taipei",
   "streakSource": "recorded_check_ins",
   "summary": {
-    "recorded": 10,
+    "recorded": 17,
     "max": 0,
     "min": 0,
     "average": 0
