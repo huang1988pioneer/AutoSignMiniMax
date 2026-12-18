@@ -21,6 +21,8 @@ public partial class MainWindow : Window
     private readonly Dictionary<int, string> _accountAliases = LoadAccountAliases();
     private readonly CancellationTokenSource _lifetimeCancellation = new();
     private bool _loginInProgress;
+    private bool _readingSchedule;
+    private readonly DispatcherTimer _scheduleTimer = new() { Interval = TimeSpan.FromMinutes(1) };
 
     public MainWindow()
     {
@@ -34,7 +36,20 @@ public partial class MainWindow : Window
         EndAccountBox.SelectedIndex = 0;
         LoginModeBox.SelectionChanged += (_, _) => UpdateLoginMode();
         AccountComboBox.SelectionChanged += (_, _) => UpdateSecretName();
-        Closed += (_, _) => _lifetimeCancellation.Cancel();
+        _scheduleTimer.Tick += async (_, _) =>
+        {
+            if (DashboardView.IsVisible) await RefreshScheduleAsync();
+        };
+        Opened += async (_, _) =>
+        {
+            _scheduleTimer.Start();
+            await RefreshScheduleAsync();
+        };
+        Closed += (_, _) =>
+        {
+            _scheduleTimer.Stop();
+            _lifetimeCancellation.Cancel();
+        };
         BuildAliasList();
         UpdateSecretName();
     }
@@ -259,9 +274,34 @@ public partial class MainWindow : Window
         }
     }
 
+    private async Task RefreshScheduleAsync()
+    {
+        if (_readingSchedule || _lifetimeCancellation.IsCancellationRequested) return;
+        _readingSchedule = true;
+        try
+        {
+            var schedule = await _githubActions.GetScheduleAsync();
+            ScheduleStateText.Text = schedule.Paused ? "自動簽到已暫停" : "自動簽到已啟用";
+            ScheduleIndicator.Fill = Avalonia.Media.Brush.Parse(schedule.Paused ? "#C17608" : "#176C59");
+            ScheduleReasonText.Text = schedule.Paused
+                ? "已登入的帳號都沒有每日簽到入口。下月 1 日會再試，期間仍可手動執行。"
+                : "依每日排程執行。GitHub Actions 排隊時，實際開始時間可能延後。";
+            NextTriggerText.Text = schedule.NextTrigger.ToString("yyyy/MM/dd  HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+        }
+        catch (Exception)
+        {
+            ScheduleIndicator.Fill = Avalonia.Media.Brushes.Gray;
+            ScheduleStateText.Text = "無法確認自動簽到排程";
+            ScheduleReasonText.Text = "請檢查網路及 GitHub CLI 登入狀態，再按「更新執行結果」。";
+            NextTriggerText.Text = "尚未確認";
+        }
+        finally { _readingSchedule = false; }
+    }
+
     private void ShowSelectedPage()
     {
         DashboardView.IsVisible = Navigation.SelectedIndex == 0;
+        if (DashboardView.IsVisible) _ = RefreshScheduleAsync();
         AccountView.IsVisible = Navigation.SelectedIndex == 1;
         LoginView.IsVisible = Navigation.SelectedIndex == 2;
         PageScroll.Offset = default;
@@ -278,6 +318,10 @@ public partial class MainWindow : Window
         PageBody.Margin = narrow ? new Thickness(12, 14) : new Thickness(28, 22, 28, 26);
         var singleColumn = width < 790;
         CircuitArt.IsVisible = !singleColumn;
+        Grid.SetColumn(NextTriggerPanel, singleColumn ? 0 : 1);
+        Grid.SetRow(NextTriggerPanel, singleColumn ? 1 : 0);
+        ScheduleSummary.RowSpacing = singleColumn ? 12 : 0;
+        ScheduleSummary.ColumnSpacing = singleColumn ? 0 : 20;
         // Collapse the schedule track as its panel moves below the results.
         DashboardColumns.ColumnDefinitions[1].Width = new GridLength(singleColumn ? 0 : 270);
         DashboardColumns.ColumnSpacing = singleColumn ? 0 : 16;
@@ -293,6 +337,7 @@ public partial class MainWindow : Window
         DashboardStatusText.Text = "正在讀取 GitHub Actions 執行紀錄…";
         try
         {
+            _ = RefreshScheduleAsync();
             var pointsPerClaim = ParsePointsPerClaim();
             var snapshot = await _githubActions.GetSnapshotAsync(pointsPerClaim);
             RenderDashboard(snapshot);

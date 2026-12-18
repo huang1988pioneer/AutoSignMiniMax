@@ -12,6 +12,17 @@ internal sealed class GitHubActionsService
     private const string Workflow = "checkin-minimax.yml";
     private static readonly Regex ClaimJobName = new(@"^check-in \((?<number>\d+)\) - (?<name>.+)$", RegexOptions.Compiled);
 
+    public async Task<CheckInSchedule> GetScheduleAsync()
+    {
+        var now = DateTimeOffset.UtcNow;
+        if (DateOnly.FromDateTime(CheckInSchedule.TaipeiNow(now)) < CheckInSchedule.FirstRetry)
+            return CheckInSchedule.Calculate(now, null);
+
+        var resume = await RunGhAsync("api", $"repos/{Repository}/contents/streaks.json?ref=result",
+            "-H", "Accept: application/vnd.github.raw+json", "--jq", ".resumeOn // empty");
+        return CheckInSchedule.Calculate(DateTimeOffset.UtcNow, resume.Trim());
+    }
+
     public async Task TriggerClaimAsync()
     {
         await RunGhAsync("workflow", "run", Workflow, "--repo", Repository, "--ref", "main");
