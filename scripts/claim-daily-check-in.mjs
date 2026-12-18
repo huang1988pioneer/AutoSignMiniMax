@@ -39,6 +39,16 @@ const CLAIM_BUTTON = `${CARD} button.signin-claim-button`;
 const CARD_ERROR = '[data-testid="signin-card-error"]';
 // Sidebar user menu: the entry that renders the same card on hover.
 const MENU_ENTRY = '[data-menu-id$="daily-signin"]';
+const ONBOARDING = /let minimax (?:code|agent) get to know you first|讓 MiniMax .*了解你|让 MiniMax .*了解你/i;
+
+async function skipWelcomeSurvey(page) {
+  if (!await page.getByText(ONBOARDING).first().isVisible()) return;
+  const skip = page.getByText(/^(?:Skip|跳過|跳过)$/i).first();
+  if (!await skip.isVisible()) return;
+  await skip.click({ timeout: 5000 });
+  await waitForStable(page);
+  log('Skipped the optional welcome survey.');
+}
 
 const STATUS_TIMEOUT_MS = Number(process.env.MINIMAX_STATUS_TIMEOUT_MS) || 30_000;
 const CARD_TIMEOUT_MS = Number(process.env.MINIMAX_CARD_TIMEOUT_MS) || 15_000;
@@ -315,26 +325,28 @@ async function revealCheckInCard(page) {
   }
 
   log('The check-in card did not open on its own; trying the sidebar user menu…');
-  const entry = page.locator(MENU_ENTRY).first();
-  const triggers = [
-    page.locator('aside img.rounded-full').last(),
-    page.locator('img.rounded-full').last(),
-    page.locator('aside [class*="cursor-pointer"]').last(),
-  ];
+  await openDailyEntry(page);
+  return card.waitFor({ state: 'visible', timeout: 5000 }).then(() => true).catch(() => false);
+}
 
-  for (const trigger of triggers) {
-    if (!await entry.isVisible().catch(() => false)) {
-      if (!await trigger.isVisible().catch(() => false)) continue;
-      await trigger.click({ timeout: 5_000 }).catch(() => {});
-      await page.waitForTimeout(600);
+// Some versions request status only after the user opens the daily entry.
+async function openDailyEntry(page) {
+  const entry = page.locator(MENU_ENTRY)
+    .or(page.getByRole('menuitem', { name: /daily check[ -]?in|每日簽到|每日签到/i })).first();
+  const logout = page.locator('[data-menu-id$="logout"]').first();
+  for (const avatar of [page.locator('aside img.rounded-full').last(), page.locator('img.rounded-full').last()]) {
+    if (!await entry.isVisible() && !await logout.isVisible()) {
+      if (!await avatar.isVisible()) continue;
+      await avatar.click({ timeout: 3000 }).catch(() => {});
+      await entry.or(logout).first().waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});
     }
-    if (!await entry.isVisible().catch(() => false)) continue;
-
-    await entry.hover({ timeout: 5_000 }).catch(() => {});
-    if (await card.waitFor({ state: 'visible', timeout: 5_000 }).then(() => true).catch(() => false)) return true;
+    if (await entry.isVisible()) {
+      await entry.hover({ timeout: 3000 });
+      return 'opened';
+    }
+    if (await logout.isVisible()) return 'unavailable';
   }
-
-  return false;
+  return 'unknown';
 }
 
 async function refreshStateAndCredits(context, page) {
@@ -376,14 +388,29 @@ async function tryCheckInOnce(browser, state, contextOptions) {
           'this workflow never bypasses OTP, login, or CAPTCHA.',
       );
     }
-    sessionValid = true;
-
-    await observer.waitForPanel(STATUS_TIMEOUT_MS);
+    const deadline = Date.now() + STATUS_TIMEOUT_MS;
+    let menu = 'unknown';
+    if (!await observer.waitForPanel(Math.min(4000, STATUS_TIMEOUT_MS))) {
+      await skipWelcomeSurvey(page);
+      if (!observer.state.panel && !await page.locator(CARD).first().isVisible()) {
+        menu = await openDailyEntry(page);
+      }
+      await observer.waitForPanel(Math.max(0, deadline - Date.now()));
+    }
     const { panel, panelError } = observer.state;
     if (!panel) {
       await saveScreenshot(page, 'panel-not-observed');
       if (await isLoggedOut(page)) {
+        sessionValid = false;
         throw sessionError('MiniMax stopped serving the check-in panel; the stored login is no longer valid.');
+      }
+      if (!panelError && menu === 'unavailable') {
+        const unavailable = new Error('已登入 MiniMax，但帳號選單未提供每日簽到，網站也未回傳簽到狀態。請確認此帳號是否仍有簽到入口。');
+        unavailable.kind = 'unavailable';
+        throw unavailable;
+      }
+      if (!panelError && await page.getByText(ONBOARDING).first().isVisible()) {
+        throw new Error('MiniMax 仍在新手問卷頁面，請手動完成或略過問卷後重試。');
       }
       throw new Error(
         panelError
@@ -392,6 +419,7 @@ async function tryCheckInOnce(browser, state, contextOptions) {
       );
     }
 
+    sessionValid = true;
     log(`Check-in panel: day ${panel.today?.dayNo ?? '?'} of the cycle, site streak ${panel.streak}.`);
 
     if (!panel.claimable) {
@@ -490,7 +518,7 @@ async function main() {
           return;
         }
       } catch (error) {
-        if (error?.kind === 'session') throw error;
+        if (error?.kind === 'session' || error?.kind === 'unavailable') throw error;
         warn(`Attempt ${attempt} failed: ${cleanError(error)}`);
         resultMessage = cleanError(error);
       }
@@ -502,10 +530,7 @@ async function main() {
       }
     }
 
-    throw new Error(
-      'The MiniMax daily check-in was not confirmed after all retries. Check the workflow screenshots; ' +
-        'the eligibility or the site flow may have changed.',
-    );
+    throw new Error(`Daily check-in not confirmed after ${MAX_RETRIES} attempts: ${resultMessage}`);
   } catch (error) {
     resultMessage = cleanError(error);
     throw error;

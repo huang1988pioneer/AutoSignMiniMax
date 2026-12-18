@@ -5,7 +5,10 @@ import sodium from 'libsodium-wrappers';
 // Storage-state entries that actually carry the login. Everything else in a
 // storage state (analytics, consent banners, feature flags) expires on its own
 // schedule and must not drive expiry warnings.
-const AUTH_NAME_RE = /(token|auth|session|sess|sid|jwt|login|access|refresh|credential|passport)/i;
+const AUTH_NAME_RE = /token|auth|session|jwt|login|access|refresh|credential|passport|(?:^|[_-])(?:sid|sess)$/i;
+function isAuthCookie(name) {
+  return typeof name === 'string' && !/^_?oauth_state$/i.test(name) && AUTH_NAME_RE.test(name);
+}
 const JWT_RE = /^[\w-]+\.[\w-]+\.[\w-]+$/;
 
 /**
@@ -56,7 +59,7 @@ export function inspectSession(state, now = Date.now()) {
   const candidates = [];
 
   for (const cookie of cookies) {
-    if (!AUTH_NAME_RE.test(cookie?.name ?? '')) continue;
+    if (!isAuthCookie(cookie?.name)) continue;
     // Playwright uses -1 for session cookies; they die with the browser, not on a date.
     if (typeof cookie.expires !== 'number' || cookie.expires <= 0) continue;
     candidates.push({ source: `cookie:${cookie.name}`, expires: cookie.expires });
@@ -127,7 +130,7 @@ function authCookieNames(state) {
   return new Set(
     (Array.isArray(state?.cookies) ? state.cookies : [])
       .map((c) => c?.name)
-      .filter((name) => typeof name === 'string' && AUTH_NAME_RE.test(name)),
+      .filter(isAuthCookie),
   );
 }
 

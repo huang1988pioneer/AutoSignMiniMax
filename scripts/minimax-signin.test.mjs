@@ -82,3 +82,12 @@ test('parseCreditBalance prefers the credit summary the UI shows', () => {
   assert.equal(parseCreditBalance({ data: {} }), null);
   assert.equal(parseCreditBalance({ data: { opcredit_balance: 'n/a' } }), null);
 });
+
+test('analytics IDs and OAuth state cannot set the login expiry', async () => {
+  const { inspectSession } = await import('./session-store.mjs');
+  const now = Date.UTC(2026, 0, 1);
+  const cookies = ['_uetsid', '_oauth_state', '_ga_123', '_gid'].map(name => ({ name, expires: now / 1000 + 3600 }));
+  assert.equal(inspectSession({ cookies }, now).expiresAt, null);
+  cookies.push({ name: '_token', expires: now / 1000 + 864000 });
+  assert.equal(inspectSession({ cookies }, now).daysLeft, 10);
+});
