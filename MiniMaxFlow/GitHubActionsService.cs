@@ -19,8 +19,8 @@ internal sealed class GitHubActionsService
 
     public async Task PublishLoginStateAsync(int accountNumber, string storageStateBase64, string accountName)
     {
-        if (accountNumber is < 1 or > 33)
-            throw new ArgumentOutOfRangeException(nameof(accountNumber), "帳號編號必須介於 1 至 33。");
+        if (!DesktopAccounts.Numbers.Contains(accountNumber))
+            throw new ArgumentOutOfRangeException(nameof(accountNumber), "帳號編號必須介於 1 至 19，或為 33。");
         if (string.IsNullOrWhiteSpace(storageStateBase64))
             throw new ArgumentException("登入狀態不可為空白。", nameof(storageStateBase64));
         if (Encoding.UTF8.GetByteCount(storageStateBase64) > 48 * 1024)

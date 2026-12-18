@@ -13,7 +13,6 @@ namespace MiniMaxFlow;
 public partial class MainWindow : Window
 {
     private const string MiniMaxUrl = "https://agent.minimax.io/";
-    private const int AccountCount = 33;
     private readonly string _workspace = FindWorkspace();
     private readonly GitHubActionsService _githubActions = new();
     private readonly Dictionary<int, TextBox> _aliasInputs = new();
@@ -29,14 +28,14 @@ public partial class MainWindow : Window
         Navigation.SelectionChanged += (_, _) => ShowSelectedPage();
         SizeChanged += (_, e) => UpdateLayoutForWidth(e.NewSize.Width);
         UpdateLayoutForWidth(Width);
-        AccountComboBox.ItemsSource = Enumerable.Range(1, AccountCount).Select(number => $"帳號 {number:00}").ToArray();
+        AccountComboBox.ItemsSource = DesktopAccounts.Numbers.Select(number => $"帳號 {number:00}").ToArray();
         AccountComboBox.SelectionChanged += (_, _) => UpdateSecretName();
         Closed += (_, _) => _lifetimeCancellation.Cancel();
         BuildAliasList();
         UpdateSecretName();
     }
 
-    private int AccountNumber => AccountComboBox.SelectedIndex + 1;
+    private int AccountNumber => DesktopAccounts.Numbers[AccountComboBox.SelectedIndex];
     private string StateFile => Path.Combine(_workspace, $"auth-{AccountNumber:00}.json");
     private string LegacyStateFile => Path.Combine(_workspace, $"auth-{AccountNumber}.json");
     private string SecretName => $"MINIMAX_STORAGE_STATE_B64_{AccountNumber}";
@@ -64,6 +63,7 @@ public partial class MainWindow : Window
         if (_loginInProgress) return;
 
         _loginInProgress = true;
+        PublishActionsButton.IsEnabled = false;
         AccountComboBox.IsEnabled = false;
         RunFlowButton.IsEnabled = false;
         RunFlowButton.Content = "正在開啟瀏覽器…";
@@ -99,7 +99,6 @@ public partial class MainWindow : Window
             ResultText.Text = $"已建立 {Path.GetFileName(StateFile)}。請按下「讀取並複製登入狀態」，再貼到 GitHub Secret：{SecretName}。";
             StatusText.Text = "登入狀態檔已建立，等待你確認複製。";
             CopyStateButton.IsEnabled = true;
-            PublishActionsButton.IsEnabled = true;
             if (AutoPublishActionsCheckBox.IsChecked == true)
                 await PublishCurrentStateToActionsAsync();
         }
@@ -117,6 +116,7 @@ public partial class MainWindow : Window
             _loginInProgress = false;
             if (!_lifetimeCancellation.IsCancellationRequested)
             {
+                PublishActionsButton.IsEnabled = ExistingStateFile() is not null;
                 AccountComboBox.IsEnabled = true;
                 RunFlowButton.Content = "開始登入並建立狀態";
                 RunFlowButton.IsEnabled = true;
@@ -151,8 +151,19 @@ public partial class MainWindow : Window
         StatusText.Text = $"已複製 {SecretName}。";
     }
 
-    private async void PublishActionsButton_OnClick(object? sender, RoutedEventArgs e) =>
-        await PublishCurrentStateToActionsAsync();
+    private async void PublishActionsButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        if (_loginInProgress) return;
+        RunFlowButton.IsEnabled = AccountComboBox.IsEnabled = false;
+        try
+        {
+            await PublishCurrentStateToActionsAsync();
+        }
+        finally
+        {
+            RunFlowButton.IsEnabled = AccountComboBox.IsEnabled = true;
+        }
+    }
 
     private async void TriggerClaimButton_OnClick(object? sender, RoutedEventArgs e)
     {
@@ -323,25 +334,33 @@ public partial class MainWindow : Window
         }
 
         var accountNumber = AccountNumber;
-        var secretName = SecretName;
-        var variableName = AccountNameVariable;
         var accountName = AccountAlias ?? $"account-{accountNumber}";
-        var encoded = Convert.ToBase64String(await File.ReadAllBytesAsync(stateFile));
-        var duplicateAccounts = await FindDuplicateStateFilesAsync(encoded);
-        if (duplicateAccounts.Count > 0)
-        {
-            ResultText.Text = $"偵測到與帳號 {string.Join("、", duplicateAccounts.Select(number => number.ToString("00")))} 相同的登入狀態，未同步到 GitHub。";
-            SetStatus("請使用不同的 MiniMax 帳號重新登入後再建立狀態，避免重複簽到。");
-            return;
-        }
-
         PublishActionsButton.IsEnabled = false;
-        SetStatus($"正在安全寫入 GitHub Actions Secret：{secretName}…");
         try
         {
+            var encoded = Convert.ToBase64String(await File.ReadAllBytesAsync(stateFile));
+            var duplicateAccounts = await FindDuplicateStateFilesAsync(encoded);
+            if (duplicateAccounts.Count > 0)
+            {
+                ResultText.Text = $"偵測到與帳號 {string.Join("、", duplicateAccounts.Select(number => number.ToString("00")))} 相同的登入狀態，未同步到 GitHub。";
+                SetStatus("請使用不同的 MiniMax 帳號重新登入後再建立狀態，避免重複簽到。");
+                return;
+            }
+
+            SetStatus($"正在安全寫入 GitHub Actions Secret：{SecretName}…");
             await _githubActions.PublishLoginStateAsync(accountNumber, encoded, accountName);
-            ResultText.Text = $"已寫入 GitHub Actions Secret：{secretName}，並更新 Variable：{variableName}（{accountName}）。";
-            SetStatus("GitHub Actions 已同步完成；登入狀態不會顯示在畫面、命令列或日誌中。");
+            if (_lifetimeCancellation.IsCancellationRequested || AccountNumber != accountNumber) return;
+
+            if (AccountComboBox.SelectedIndex + 1 < DesktopAccounts.Numbers.Count)
+            {
+                AccountComboBox.SelectedIndex++;
+                SetStatus($"帳號 {accountNumber:00} 已同步至 GitHub Actions，已切換到帳號 {AccountNumber:00}。");
+            }
+            else
+            {
+                ResultText.Text = $"已更新 {SecretName} 和 {AccountNameVariable}。";
+                SetStatus($"帳號 {accountNumber:00} 已同步至 GitHub Actions，這是最後一個帳號。");
+            }
         }
         catch (Exception exception)
         {
@@ -357,7 +376,7 @@ public partial class MainWindow : Window
     private void BuildAliasList()
     {
         AliasListPanel.Children.Clear();
-        for (var number = 1; number <= AccountCount; number++)
+        foreach (var number in DesktopAccounts.Numbers)
         {
             var input = new TextBox
             {
