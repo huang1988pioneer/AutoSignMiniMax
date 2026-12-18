@@ -146,6 +146,10 @@ npm test
 | `MINIMAX_CARD_TIMEOUT_MS` | `15000` | 等待簽到卡片出現的逾時 |
 | `MINIMAX_CLAIM_TIMEOUT_MS` | `30000` | 等待 `signin/claim` 回應的逾時 |
 
+## 簽到入口暫停時
+
+台北時間 2027 年 1 月 1 日前，排程只檢查日期，不啟動簽到。之後若所有已登入帳號均確認沒有簽到入口，且其他帳號僅有登入失效或未設定的情形，會等到下個月 1 日再試。日期記在 result 分支的 `streaks.json` 內。手動執行不受限制。網路逾時或只有登入失效不會觸發按月暫停。
+
 ## 桌面登入工具（macOS、Linux、Windows）
 
 macOS 從 v1.0.5 起提供標準 App。Apple Silicon Mac 請下載 `MiniMaxFlow-macos-arm64.zip`，Intel Mac 請下載 `MiniMaxFlow-macos-x64.zip`。解壓縮後將 `MiniMaxFlow.app` 放到桌面或「應用程式」，從 Finder 雙擊即可開啟簽到工作台。[下載桌面版](https://github.com/huang1988pioneer/AutoSignMiniMax/releases/latest)

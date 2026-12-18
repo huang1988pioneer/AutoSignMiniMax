@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { updateStreak, taipeiDate } from './streaks.mjs';
+import { updateStreak, taipeiDate, nextCheckInDate } from './streaks.mjs';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -113,5 +113,17 @@ test('summary reads history, publishes computed statistics and preserves same-da
     }
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('pause only when signed-in accounts confirm no check-in entry, using Taipei months', () => {
+  const missing = { status: 'failed', failureKind: 'unavailable' };
+  const expired = { status: 'failed', failureKind: 'session' };
+  const skipped = { status: 'skipped' };
+  const now = '2026-12-31T15:59:59Z';
+  assert.equal(nextCheckInDate([missing, expired, skipped], now), '2027-01-01');
+  assert.equal(nextCheckInDate([missing], '2026-12-31T16:00:00Z'), '2027-02-01');
+  for (const rows of [[expired], [skipped], [missing, { status: 'checked_in' }], [missing, { status: 'failed' }]]) {
+    assert.equal(nextCheckInDate(rows, now), null);
   }
 });

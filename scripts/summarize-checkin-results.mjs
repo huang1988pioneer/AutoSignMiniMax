@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { updateStreak } from './streaks.mjs';
+import { nextCheckInDate, updateStreak } from './streaks.mjs';
 
 const inputDir = process.argv[2] || 'collected';
 const outputDir = process.env.MINIMAX_SUMMARY_DIR || 'artifacts';
@@ -81,10 +81,12 @@ const runUrl = process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY &&
   ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
   : null;
 
+const resumeOn = nextCheckInDate(rows, generatedAt);
 const lines = [
   '## MiniMax Code daily check-in',
   '',
   `**${headline}**`,
+  ...(resumeOn ? [`每日簽到暫停，台北時間 ${resumeOn} 起再試。`] : []),
   '',
   '| Metric | Count |',
   '| --- | ---: |',
@@ -153,6 +155,7 @@ const accounts = rows.map((row) => ({
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'streaks.json'), `${JSON.stringify({
   generatedAt,
+  resumeOn,
   runUrl,
   title: 'MiniMax Code daily check-in results',
   accounts,

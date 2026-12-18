@@ -1,0 +1,43 @@
+name: MiniMax schedule gate
+
+on:
+  schedule:
+    # GitHub Actions uses UTC.
+    # 05:00, 13:00 and 21:00 Asia/Taipei (UTC 21:00, 05:00, 13:00)
+    - cron: '0 21,5,13 * * *'
+    # 08:00 Asia/Taipei (UTC 00:00)
+    - cron: '0 0 * * *'
+    # 08:18 Asia/Taipei (UTC 00:18)
+    - cron: '18 0 * * *'
+    # 09:19 Asia/Taipei (UTC 01:19)
+    - cron: '19 1 * * *'
+    # 11:00 Asia/Taipei (UTC 03:00)
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check Taipei date before dispatching daily check-in
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          today=$(TZ=Asia/Taipei date +%F)
+          # Run 50344971439 confirmed no entry on all 14 signed-in accounts.
+          resume=2027-01-01
+          if [[ "$today" > "$resume" || "$today" == "$resume" ]]; then
+            resume=$(gh api "repos/$GITHUB_REPOSITORY/contents/streaks.json?ref=result" \
+              -H 'Accept: application/vnd.github.raw+json' --jq '.resumeOn // "2027-01-01"')
+          fi
+          [[ "$resume" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          if [[ "$today" < "$resume" ]]; then
+            echo "每日簽到暫停，台北時間 $resume 起再試。" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run checkin-minimax.yml --repo "$GITHUB_REPOSITORY" --ref main -F scheduled=true

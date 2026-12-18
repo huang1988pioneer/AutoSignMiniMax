@@ -532,6 +532,7 @@ async function main() {
 
     throw new Error(`Daily check-in not confirmed after ${MAX_RETRIES} attempts: ${resultMessage}`);
   } catch (error) {
+    sessionReport.failureKind = error?.kind ?? "unknown";
     resultMessage = cleanError(error);
     throw error;
   } finally {

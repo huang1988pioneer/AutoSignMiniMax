@@ -39,3 +39,14 @@ export function updateStreak(row, previous, generatedAt) {
   }
   return { streak, lastCheckInDate, checkInDates };
 }
+
+// Pause only on explicit absence of the entry, never on a timeout or login failure alone.
+export function nextCheckInDate(rows, timestamp) {
+  const active = rows.filter(row => row.status !== 'skipped');
+  if (!active.some(row => row.failureKind === 'unavailable') ||
+      !active.every(row => row.status === 'failed' && ['session', 'unavailable'].includes(row.failureKind))) {
+    return null;
+  }
+  const [year, month] = taipeiDate(timestamp).split('-').map(Number);
+  return new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
+}

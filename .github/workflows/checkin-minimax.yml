@@ -1,19 +1,12 @@
 name: MiniMax daily check-in
 
 on:
-  schedule:
-    # GitHub Actions uses UTC.
-    # 05:00, 13:00 and 21:00 Asia/Taipei (UTC 21:00, 05:00, 13:00)
-    - cron: '0 21,5,13 * * *'
-    # 08:00 Asia/Taipei (UTC 00:00)
-    - cron: '0 0 * * *'
-    # 08:18 Asia/Taipei (UTC 00:18)
-    - cron: '18 0 * * *'
-    # 09:19 Asia/Taipei (UTC 01:19)
-    - cron: '19 1 * * *'
-    # 11:00 Asia/Taipei (UTC 03:00)
-    - cron: '0 3 * * *'
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: 套用排程的隨機延遲
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -80,7 +73,7 @@ jobs:
       account_delays: ${{ steps.schedule.outputs.account_delays }}
     steps:
       - name: Wait for a random time within the hour
-        if: github.event_name == 'schedule'
+        if: inputs.scheduled
         shell: bash
         run: |
           delay_seconds=$((RANDOM % 3600))
@@ -129,7 +122,7 @@ jobs:
       MINIMAX_SECRET_WRITE_TOKEN: ${{ secrets.MINIMAX_SECRET_WRITE_TOKEN }}
     steps:
       - name: Wait for the turn of this account
-        if: ${{ github.event_name == 'schedule' && (env.MINIMAX_STORAGE_STATE_B64 != '' || env.MINIMAX_COOKIE != '') }}
+        if: ${{ inputs.scheduled && (env.MINIMAX_STORAGE_STATE_B64 != '' || env.MINIMAX_COOKIE != '') }}
         shell: bash
         env:
           ACCOUNT_DELAYS: ${{ needs.random_start.outputs.account_delays }}
