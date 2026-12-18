@@ -17,6 +17,8 @@ public partial class MainWindow : Window
     private readonly string _workspace = FindWorkspace();
     private readonly GitHubActionsService _githubActions = new();
     private readonly Dictionary<int, TextBox> _aliasInputs = new();
+    private readonly Dictionary<int, TextBox> _copyInputs = new();
+    private readonly Dictionary<int, string> _copyOverrides = LoadNames(CopyFile, new());
     private readonly Dictionary<int, string> _accountAliases = LoadAccountAliases();
     private readonly CancellationTokenSource _lifetimeCancellation = new();
     private bool _loginInProgress;
@@ -45,7 +47,9 @@ public partial class MainWindow : Window
     {
         SecretNameText.Text = SecretName;
         AccountAliasText.Text = AccountAlias ?? string.Empty;
-        AccountAliasText.IsVisible = AccountAlias is not null;
+        AccountAliasText.IsVisible = !string.IsNullOrWhiteSpace(AccountAlias);
+        CopyAliasButton.IsVisible = CopyAccount.Length > 0;
+        ToolTip.SetTip(CopyAliasButton, CopyAccount);
         var existingStateFile = ExistingStateFile();
         ResultText.Text = existingStateFile is null
             ? "登入完成並關閉瀏覽器後，讀取 auth-NN.json 並複製 Base64 至剪貼簿。"
@@ -114,6 +118,24 @@ public partial class MainWindow : Window
                 RunFlowButton.Content = "開始登入並建立狀態";
                 RunFlowButton.IsEnabled = true;
             }
+        }
+    }
+
+    private string CopyAccount => AccountCopy.Format(AccountAlias, _copyOverrides.GetValueOrDefault(AccountNumber));
+
+    private async void CopyAliasButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        var alias = CopyAccount;
+        if (string.IsNullOrWhiteSpace(alias)) return;
+        try
+        {
+            var clipboard = Clipboard ?? throw new InvalidOperationException("無法使用系統剪貼簿。");
+            await clipboard.SetTextAsync(alias);
+            SetStatus($"已複製帳號 {alias}。");
+        }
+        catch (Exception exception)
+        {
+            SetStatus($"複製帳號失敗：{exception.Message}");
         }
     }
 
@@ -347,10 +369,26 @@ public partial class MainWindow : Window
             };
             _aliasInputs[number] = input;
 
-            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("78,*") };
+            var copyInput = new TextBox
+            {
+                PlaceholderText = "自訂複製內容（選填）",
+                Text = _copyOverrides.GetValueOrDefault(number) ?? string.Empty,
+            };
+            AutomationProperties.SetName(copyInput, $"帳號 {number:00} 複製內容");
+            copyInput.TextChanged += (_, _) =>
+            {
+                var value = copyInput.Text?.Trim() ?? string.Empty;
+                if (value.Length == 0) _copyOverrides.Remove(accountNumber);
+                else _copyOverrides[accountNumber] = value;
+                if (accountNumber == AccountNumber) UpdateSecretName();
+            };
+            _copyInputs[number] = copyInput;
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("78,*,*"), ColumnSpacing = 6 };
             row.Children.Add(new TextBlock { Text = $"帳號 {number:00}", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
             Grid.SetColumn(input, 1);
             row.Children.Add(input);
+            Grid.SetColumn(copyInput, 2);
+            row.Children.Add(copyInput);
             AliasListPanel.Children.Add(row);
         }
     }
@@ -364,8 +402,15 @@ public partial class MainWindow : Window
             else _accountAliases[number] = alias;
         }
 
+        foreach (var (number, input) in _copyInputs)
+        {
+            var value = input.Text?.Trim() ?? string.Empty;
+            if (value.Length == 0) _copyOverrides.Remove(number);
+            else _copyOverrides[number] = value;
+        }
         var directory = Path.GetDirectoryName(AliasFile);
         if (directory is not null) Directory.CreateDirectory(directory);
+        await File.WriteAllTextAsync(CopyFile, JsonSerializer.Serialize(_copyOverrides));
         await File.WriteAllTextAsync(AliasFile, JsonSerializer.Serialize(_accountAliases));
         UpdateSecretName();
         AliasStatusText.Text = "帳號別名已儲存在這台電腦。";
@@ -410,11 +455,18 @@ public partial class MainWindow : Window
             [5] = "feng33feng35feng3",
             [6] = "fengtuprinfo",
         };
-        if (!File.Exists(AliasFile)) return defaults;
+        return LoadNames(AliasFile, defaults);
+    }
+
+    private static string CopyFile => Path.ChangeExtension(AliasFile, "copy.json");
+
+    private static Dictionary<int, string> LoadNames(string path, Dictionary<int, string> defaults)
+    {
+        if (!File.Exists(path)) return defaults;
 
         try
         {
-            return JsonSerializer.Deserialize<Dictionary<int, string>>(File.ReadAllText(AliasFile)) ?? defaults;
+            return JsonSerializer.Deserialize<Dictionary<int, string>>(File.ReadAllText(path)) ?? defaults;
         }
         catch (JsonException)
         {

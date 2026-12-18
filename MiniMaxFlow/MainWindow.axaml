@@ -151,7 +151,7 @@
                 <TextBlock Classes="heading" Text="帳號別名" VerticalAlignment="Center" />
                 <Button Grid.Column="1" Classes="primary" Click="SaveAliasesButton_OnClick">儲存帳號別名</Button>
               </Grid>
-              <TextBlock x:Name="AliasStatusText" Classes="caption" Text="別名儲存在這台電腦。留白時使用預設帳號編號。" />
+              <TextBlock x:Name="AliasStatusText" Classes="caption" Text="左欄是別名，右欄可自訂複製內容（僅存本機）。一般別名預設補上 @gmail.com，已有網域或 _outlook 等標記則保留原文。" />
               <Border Classes="divider" />
               <ScrollViewer MaxHeight="420" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="AliasListPanel" Spacing="6" Margin="0,0,12,0" />
@@ -171,9 +171,11 @@
               <WrapPanel ItemSpacing="16" LineSpacing="8">
                 <ComboBox x:Name="AccountComboBox" Width="130" SelectedIndex="0" AutomationProperties.Name="帳號編號" />
                 <StackPanel VerticalAlignment="Center" Spacing="2">
-                  <TextBlock x:Name="AccountAliasText" FontWeight="SemiBold" IsVisible="False" />
+                  <SelectableTextBlock x:Name="AccountAliasText" Cursor="Ibeam" FontWeight="SemiBold" IsVisible="False" />
                   <TextBlock x:Name="SecretNameText" Classes="caption data" />
                 </StackPanel>
+                <Button x:Name="CopyAliasButton" IsVisible="False" VerticalAlignment="Center"
+                        Click="CopyAliasButton_OnClick">複製帳號</Button>
               </WrapPanel>
               <Border Classes="divider" />
               <TextBlock Classes="caption" Text="請在新開啟的瀏覽器完成登入與驗證，看到 MiniMax 首頁後關閉該視窗。" />
