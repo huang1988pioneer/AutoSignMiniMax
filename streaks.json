@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T05:42:09.392Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/50231663012",
+  "generatedAt": "2026-12-18T07:19:25.962Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/50240871030",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -92,7 +92,7 @@
       "currentPoints": 12400,
       "remainingCredits": 12400,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T05:41:18.618Z"
+      "finishedAt": "2026-12-18T07:18:19.144Z"
     },
     {
       "account": 2,
@@ -179,10 +179,10 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 12400,
-      "remainingCredits": 12400,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T05:40:52.783Z"
+      "finishedAt": "2026-12-18T07:18:46.772Z"
     },
     {
       "account": 3,
@@ -273,10 +273,10 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "currentPoints": 6142.966,
-      "remainingCredits": 6142.966,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T05:41:07.556Z"
+      "finishedAt": "2026-12-18T07:18:32.685Z"
     },
     {
       "account": 4,
@@ -359,7 +359,7 @@
       "currentPoints": 12400,
       "remainingCredits": 12400,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T05:41:11.693Z"
+      "finishedAt": "2026-12-18T07:18:49.337Z"
     },
     {
       "account": 5,
@@ -444,7 +444,7 @@
       "currentPoints": 12400,
       "remainingCredits": 12400,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T05:41:22.685Z"
+      "finishedAt": "2026-12-18T07:19:10.833Z"
     },
     {
       "account": 6,
@@ -529,7 +529,7 @@
       "currentPoints": 12400,
       "remainingCredits": 12400,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T05:41:54.218Z"
+      "finishedAt": "2026-12-18T07:18:45.338Z"
     },
     {
       "account": 7,
