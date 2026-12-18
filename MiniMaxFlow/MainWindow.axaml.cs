@@ -74,7 +74,7 @@ public partial class MainWindow : Window
             SetStatus($"正在開啟 {browser.DisplayName}。視窗出現後請完成 MiniMax 登入，再關閉該視窗。");
             await RunProcessAsync(
                 NodeCommandPath("node"),
-                ["scripts/capture-login.mjs", MiniMaxUrl, StateFile, browser.Channel ?? "chromium"],
+                [Path.Combine(BundledLogin ?? Path.Combine(_workspace, "scripts"), "capture-login.mjs"), MiniMaxUrl, StateFile, browser.Channel ?? "chromium"],
                 _workspace,
                 onOutputLine: line =>
                 {
@@ -422,13 +422,21 @@ public partial class MainWindow : Window
         }
     }
 
+    private static readonly string? BundledLogin = OperatingSystem.IsMacOS() &&
+        File.Exists(Path.Combine(AppContext.BaseDirectory, "node"))
+        ? Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../Resources/login"))
+        : null;
+
     private async Task EnsurePlaywrightAsync(CancellationToken cancellationToken)
     {
-        if (File.Exists(Path.Combine(_workspace, "node_modules", "playwright", "cli.js")))
+        if (File.Exists(Path.Combine(BundledLogin ?? _workspace, "node_modules", "playwright", "cli.js")))
         {
             SetStatus("已找到 Playwright 相依套件。");
             return;
         }
+
+        if (BundledLogin is not null)
+            throw new InvalidOperationException("應用程式缺少 Playwright，請重新安裝 MiniMaxFlow。");
 
         var maximumWait = TimeSpan.FromMinutes(3);
         SetStatus("第一次使用，正在安裝登入工具所需元件…");
@@ -464,8 +472,8 @@ public partial class MainWindow : Window
         try
         {
             await RunProcessAsync(
-                NodeCommandPath("npx"),
-                ["playwright", "install", "chromium"],
+                NodeCommandPath("node"),
+                [Path.Combine(BundledLogin ?? _workspace, "node_modules", "playwright", "cli.js"), "install", "chromium"],
                 _workspace,
                 timeout: maximumWait,
                 waitingUpdate: elapsed => SetStatus($"正在準備 Playwright Chromium（已等待 {FormatElapsed(elapsed)}／最多 {FormatElapsed(maximumWait)}）…"),
@@ -567,6 +575,9 @@ public partial class MainWindow : Window
                 RedirectStandardError = true,
             },
         };
+        // npm uses /usr/bin/env node even when started by absolute path.
+        if (OperatingSystem.IsMacOS())
+            process.StartInfo.Environment["PATH"] = $"{Path.GetDirectoryName(fileName)}:{process.StartInfo.Environment["PATH"]}:/opt/homebrew/bin:/usr/local/bin";
         foreach (var argument in arguments)
             process.StartInfo.ArgumentList.Add(argument);
 
@@ -669,6 +680,19 @@ public partial class MainWindow : Window
 
     private static string NodeCommandPath(string commandName)
     {
+        if (OperatingSystem.IsMacOS())
+        {
+            if (BundledLogin is not null && commandName == "node")
+                return Path.Combine(AppContext.BaseDirectory, "node");
+
+            foreach (var directory in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':')
+                         .Concat(["/opt/homebrew/bin", "/usr/local/bin"]))
+            {
+                var path = Path.Combine(directory, commandName);
+                if (Path.IsPathFullyQualified(path) && File.Exists(path)) return path;
+            }
+            throw new InvalidOperationException($"找不到 {commandName}，請安裝 Node.js 或使用內含登入工具的 MiniMaxFlow.app。");
+        }
         if (!OperatingSystem.IsWindows()) return commandName;
 
         var nodeDirectory = Path.Combine(
@@ -697,7 +721,7 @@ public partial class MainWindow : Window
             "MiniMaxFlow",
             "workspace");
         Directory.CreateDirectory(workspace);
-        EnsureNodeProjectFiles(workspace);
+        if (BundledLogin is null) EnsureNodeProjectFiles(workspace);
         return workspace;
     }
 

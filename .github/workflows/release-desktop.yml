@@ -48,6 +48,12 @@ jobs:
           -p:DebugType=None
           -p:DebugSymbols=false
 
+      - uses: actions/setup-node@v4
+        if: runner.os == 'macOS'
+        with:
+          node-version: 22
+          architecture: ${{ matrix.rid == 'osx-x64' && 'x64' || 'arm64' }}
+
       - name: Create macOS app archive
         if: runner.os == 'macOS'
         shell: bash
@@ -59,6 +65,10 @@ jobs:
           mkdir -p "$app/Contents/Resources" dist
           ditto "publish/$PACKAGE" "$app/Contents/MacOS"
           cp MiniMaxFlow/Assets/icon.icns "$app/Contents/Resources/MiniMaxFlow.icns"
+          npm ci --ignore-scripts
+          arch=arm64
+          if [[ "$PACKAGE" == macos-x64 ]]; then arch=x86_64; fi
+          bash scripts/bundle-macos-login.sh "$app" "$arch"
           plist="$app/Contents/Info.plist"
           cp MiniMaxFlow/Info.plist "$plist"
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
@@ -74,6 +84,7 @@ jobs:
           ditto -x -k "$archive" "$RUNNER_TEMP/verify"
           test -x "$unpacked/Contents/MacOS/MiniMaxFlow"
           codesign --verify --strict --deep "$unpacked"
+          bash scripts/test-macos-login.sh "$unpacked"
 
       - name: Create Windows or Linux archive
         if: runner.os != 'macOS'
