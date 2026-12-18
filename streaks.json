@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T16:39:23.147Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/50339721558",
+  "generatedAt": "2026-12-18T16:51:24.245Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/50341934209",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -92,7 +92,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T16:38:37.448Z"
+      "finishedAt": "2026-12-18T16:50:25.776Z"
     },
     {
       "account": 2,
@@ -182,7 +182,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T16:38:35.532Z"
+      "finishedAt": "2026-12-18T16:51:00.501Z"
     },
     {
       "account": 3,
@@ -276,7 +276,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T16:38:45.263Z"
+      "finishedAt": "2026-12-18T16:50:21.870Z"
     },
     {
       "account": 4,
@@ -359,7 +359,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T16:38:37.577Z"
+      "finishedAt": "2026-12-18T16:50:29.681Z"
     },
     {
       "account": 5,
@@ -444,7 +444,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T16:38:34.053Z"
+      "finishedAt": "2026-12-18T16:50:38.816Z"
     },
     {
       "account": 6,
@@ -529,7 +529,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T16:38:58.911Z"
+      "finishedAt": "2026-12-18T16:51:02.601Z"
     },
     {
       "account": 7,
@@ -542,124 +542,124 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T16:39:03.792Z"
+      "finishedAt": "2026-12-18T16:50:47.116Z"
     },
     {
       "account": 8,
-      "name": "account-8",
-      "label": "account-8",
-      "status": "skipped",
+      "name": "fengtusama",
+      "label": "fengtusama",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
-      "currentPoints": null,
-      "remainingCredits": null,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:50:48.430Z"
     },
     {
       "account": 9,
-      "name": "account-9",
-      "label": "account-9",
-      "status": "skipped",
+      "name": "tushenbyfengbro",
+      "label": "tushenbyfengbro",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
-      "currentPoints": null,
-      "remainingCredits": null,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:50:25.892Z"
     },
     {
       "account": 10,
-      "name": "account-10",
-      "label": "account-10",
-      "status": "skipped",
+      "name": "fengwithting0831",
+      "label": "fengwithting0831",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
-      "currentPoints": null,
-      "remainingCredits": null,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:50:25.956Z"
     },
     {
       "account": 11,
-      "name": "account-11",
-      "label": "account-11",
-      "status": "skipped",
+      "name": "fengwithfeng1127",
+      "label": "fengwithfeng1127",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
       "currentPoints": null,
       "remainingCredits": null,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:48:34.919Z"
     },
     {
       "account": 12,
-      "name": "account-12",
-      "label": "account-12",
-      "status": "skipped",
+      "name": "akaonda333",
+      "label": "akaonda333",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
-      "currentPoints": null,
-      "remainingCredits": null,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:50:54.919Z"
     },
     {
       "account": 13,
-      "name": "account-13",
-      "label": "account-13",
-      "status": "skipped",
+      "name": "engdictatorf",
+      "label": "engdictatorf",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
-      "currentPoints": null,
-      "remainingCredits": null,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:50:47.013Z"
     },
     {
       "account": 14,
-      "name": "account-14",
-      "label": "account-14",
-      "status": "skipped",
+      "name": "fbussinesseng",
+      "label": "fbussinesseng",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
       "currentPoints": null,
       "remainingCredits": null,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:48:53.317Z"
     },
     {
       "account": 15,
-      "name": "account-15",
-      "label": "account-15",
-      "status": "skipped",
+      "name": "flottojackpoteng",
+      "label": "flottojackpoteng",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
-      "currentPoints": null,
-      "remainingCredits": null,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:50:17.171Z"
     },
     {
       "account": 16,
-      "name": "account-16",
-      "label": "account-16",
-      "status": "skipped",
+      "name": "fengwithtu1127",
+      "label": "fengwithtu1127",
+      "status": "failed",
       "streak": 0,
       "lastCheckInDate": null,
       "checkInDates": [],
-      "currentPoints": null,
-      "remainingCredits": null,
+      "currentPoints": 0,
+      "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": null
+      "finishedAt": "2026-12-18T16:50:25.934Z"
     },
     {
       "account": 33,
