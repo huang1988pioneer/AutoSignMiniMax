@@ -64,6 +64,7 @@ public partial class MainWindow : Window
         if (_loginInProgress) return;
 
         _loginInProgress = true;
+        AccountComboBox.IsEnabled = false;
         RunFlowButton.IsEnabled = false;
         RunFlowButton.Content = "正在開啟瀏覽器…";
         CopyStateButton.IsEnabled = false;
@@ -71,6 +72,7 @@ public partial class MainWindow : Window
         SetStatus("正在開啟獨立的登入瀏覽器，不會使用你目前正在看的視窗。");
         try
         {
+            var copyStatus = await CopyAccountAsync();
             await EnsurePlaywrightAsync(_lifetimeCancellation.Token);
             var browser = await ChooseLoginBrowserAsync(_lifetimeCancellation.Token);
 
@@ -86,7 +88,7 @@ public partial class MainWindow : Window
                     Dispatcher.UIThread.Post(() =>
                     {
                         RunFlowButton.Content = "請在瀏覽器完成登入，然後關閉視窗";
-                        StatusText.Text = $"{browser.DisplayName} 已開啟。請完成 MiniMax 登入，確認進入首頁後關閉這個新視窗。";
+                        StatusText.Text = $"{copyStatus} {browser.DisplayName} 已開啟。完成登入後請關閉該視窗。";
                     });
                 },
                 cancellationToken: _lifetimeCancellation.Token);
@@ -115,6 +117,7 @@ public partial class MainWindow : Window
             _loginInProgress = false;
             if (!_lifetimeCancellation.IsCancellationRequested)
             {
+                AccountComboBox.IsEnabled = true;
                 RunFlowButton.Content = "開始登入並建立狀態";
                 RunFlowButton.IsEnabled = true;
             }
@@ -123,19 +126,22 @@ public partial class MainWindow : Window
 
     private string CopyAccount => AccountCopy.Format(AccountAlias, _copyOverrides.GetValueOrDefault(AccountNumber));
 
-    private async void CopyAliasButton_OnClick(object? sender, RoutedEventArgs e)
+    private async void CopyAliasButton_OnClick(object? sender, RoutedEventArgs e) =>
+        SetStatus(await CopyAccountAsync());
+
+    private async Task<string> CopyAccountAsync()
     {
         var alias = CopyAccount;
-        if (string.IsNullOrWhiteSpace(alias)) return;
+        if (string.IsNullOrWhiteSpace(alias)) return "未設定帳號，剪貼簿未變更。";
         try
         {
             var clipboard = Clipboard ?? throw new InvalidOperationException("無法使用系統剪貼簿。");
             await clipboard.SetTextAsync(alias);
-            SetStatus($"已複製帳號 {alias}。");
+            return $"已複製帳號 {alias}。";
         }
         catch (Exception exception)
         {
-            SetStatus($"複製帳號失敗：{exception.Message}");
+            return $"複製帳號失敗：{exception.Message}";
         }
     }
 
