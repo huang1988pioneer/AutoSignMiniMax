@@ -179,8 +179,25 @@
               </WrapPanel>
               <Border Classes="divider" />
               <TextBlock Classes="caption" Text="請在新開啟的瀏覽器完成登入與驗證，看到 MiniMax 首頁後關閉該視窗。" />
+              <WrapPanel ItemSpacing="12" LineSpacing="8">
+                <TextBlock Text="同步成功後" VerticalAlignment="Center" />
+                <ComboBox x:Name="LoginModeBox" SelectedIndex="1" Width="208" AutomationProperties.Name="同步成功後">
+                  <ComboBoxItem>停在目前帳號</ComboBoxItem>
+                  <ComboBoxItem>切換帳號，手動開啟</ComboBoxItem>
+                  <ComboBoxItem>連續登入，自動開啟</ComboBoxItem>
+                </ComboBox>
+                <StackPanel x:Name="BatchOptions" Orientation="Horizontal" Spacing="8" IsVisible="False">
+                  <TextBlock Text="登入至" VerticalAlignment="Center" />
+                  <ComboBox x:Name="EndAccountBox" Width="176" AutomationProperties.Name="最後登入帳號" />
+                </StackPanel>
+              </WrapPanel>
+              <TextBlock x:Name="BatchHint" Classes="caption" IsVisible="False"
+                         Text="每次同步成功後，自動複製下一個帳號並開啟瀏覽器。未設定帳號會跳過，登入或同步失敗時停止。" />
               <CheckBox x:Name="AutoPublishActionsCheckBox" IsChecked="True" Content="登入完成後自動同步到 GitHub Actions" />
-              <Button x:Name="RunFlowButton" Classes="primary" HorizontalAlignment="Left" Click="RunFlowButton_OnClick">開始登入並建立狀態</Button>
+              <WrapPanel ItemSpacing="12" LineSpacing="8">
+                <Button x:Name="RunFlowButton" Classes="primary" HorizontalAlignment="Left" Click="RunFlowButton_OnClick">開始登入並建立狀態</Button>
+                <Button x:Name="StopBatchButton" IsVisible="False" Click="StopBatchButton_OnClick">完成本帳號後停止</Button>
+              </WrapPanel>
             </StackPanel>
           </Border>
           <Border Classes="panel">

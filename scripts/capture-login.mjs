@@ -31,7 +31,13 @@ try {
   });
   const remember = async () => {
     const snapshot = await snapshotOpenPages(context);
-    if (snapshot) latest = snapshot;
+    if (!snapshot) return;
+    const { hostname, origin } = new URL(url);
+    const hasToken = item => item.name === "_token" && item.value?.trim();
+    const authenticated = snapshot.cookies.some(cookie =>
+      hasToken(cookie) && (cookie.domain === hostname || cookie.domain === ".minimax.io")) ||
+      snapshot.origins.some(entry => entry.origin === origin && entry.localStorage.some(hasToken));
+    if (authenticated) latest = snapshot;
   };
 
   while (browser.isConnected() && !disconnected) {
@@ -40,7 +46,7 @@ try {
     await delay(2000);
   }
   await remember();
-  if (!latest) throw new Error("瀏覽器已關閉，但沒有取得登入狀態。");
+  if (!latest) throw new Error("未取得 MiniMax 登入憑證，請完成登入並等待首頁載入後再關閉視窗。");
   await writeFile(storagePath, JSON.stringify(latest));
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));

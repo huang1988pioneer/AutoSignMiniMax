@@ -156,9 +156,10 @@ macOS 從 v1.0.5 起提供標準 App。Apple Silicon Mac 請下載 `MiniMaxFlow-
 dotnet run --project MiniMaxFlow/MiniMaxFlow.csproj
 ```
 
-1. 選擇帳號編號，按下建立登入狀態。
-2. 在開啟的瀏覽器完成 MiniMax 登入，然後關閉瀏覽器。
-3. 預設會自動同步到 GitHub Actions：登入狀態寫入 `MINIMAX_STORAGE_STATE_B64_N` Secret，帳號別名寫入 `MINIMAX_ACCOUNT_NAME_N` Variable；也可以關閉自動同步後改用手動按鈕或複製 Base64。
+1. 在「登入狀態」選擇起始帳號，並在「同步成功後」選擇停在目前帳號、切換帳號後手動開啟（預設），或連續登入。
+2. 選擇「連續登入，自動開啟」時，可指定結束帳號，預設到最後一個已設定的帳號。連續登入會啟用自動同步，並跳過未填別名及自訂複製內容的後續帳號。
+3. 按「開始登入並建立狀態」。工具會複製完整帳號並開啟瀏覽器。請自行完成登入和驗證，等 MiniMax 首頁載入後再關閉該視窗。
+4. 同步會更新登入狀態 `MINIMAX_STORAGE_STATE_B64_N` 和別名 `MINIMAX_ACCOUNT_NAME_N`。連續模式會在兩者都成功後複製下一個帳號、開啟新視窗。按「完成本帳號後停止」可提前結束。未取得登入憑證或同步失敗時會停在原帳號。
 
 儀表板與同步功能需要 GitHub CLI（`gh`）。macOS 可用 `brew install gh` 安裝。首次使用前，請在終端機執行 `gh auth login -h github.com`。若要同步登入狀態，登入的 GitHub 帳號需具備此儲存庫 Actions Secrets 與 Variables 的寫入權限。登入狀態會透過 GitHub CLI 的標準輸入傳送，不會出現在命令列、工具畫面或日誌中。
 

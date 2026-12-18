@@ -29,6 +29,10 @@ public partial class MainWindow : Window
         SizeChanged += (_, e) => UpdateLayoutForWidth(e.NewSize.Width);
         UpdateLayoutForWidth(Width);
         AccountComboBox.ItemsSource = DesktopAccounts.Numbers.Select(number => $"帳號 {number:00}").ToArray();
+        EndAccountBox.ItemsSource = new[] { "最後一個已設定帳號" }
+            .Concat(DesktopAccounts.Numbers.Select(n => $"帳號 {n:00}")).ToArray();
+        EndAccountBox.SelectedIndex = 0;
+        LoginModeBox.SelectionChanged += (_, _) => UpdateLoginMode();
         AccountComboBox.SelectionChanged += (_, _) => UpdateSecretName();
         Closed += (_, _) => _lifetimeCancellation.Cancel();
         BuildAliasList();
@@ -58,29 +62,129 @@ public partial class MainWindow : Window
         CopySecretNameButton.IsEnabled = false;
     }
 
-    private async void RunFlowButton_OnClick(object? sender, RoutedEventArgs e)
+    private enum LoginMode { Stay, Advance, Continuous }
+    private LoginMode Mode => (LoginMode)LoginModeBox.SelectedIndex;
+    private bool _stopAfterCurrent;
+    private bool _previousAutoSync;
+
+    private void UpdateLoginMode()
+    {
+        var continuous = Mode == LoginMode.Continuous;
+        BatchOptions.IsVisible = BatchHint.IsVisible = continuous;
+        if (continuous)
+        {
+            _previousAutoSync = AutoPublishActionsCheckBox.IsChecked == true;
+            AutoPublishActionsCheckBox.IsChecked = true;
+        }
+        else if (!AutoPublishActionsCheckBox.IsEnabled)
+        {
+            AutoPublishActionsCheckBox.IsChecked = _previousAutoSync;
+        }
+        AutoPublishActionsCheckBox.IsEnabled = !continuous;
+    }
+
+    private void StopBatchButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        _stopAfterCurrent = true;
+        StopBatchButton.IsEnabled = false;
+        SetStatus("完成目前帳號後將停止，不會再開啟下一個瀏覽器。");
+    }
+
+    private async void RunFlowButton_OnClick(object? sender, RoutedEventArgs e) =>
+        await RunLoginFlowAsync(syncExisting: false);
+
+    private async void PublishActionsButton_OnClick(object? sender, RoutedEventArgs e) =>
+        await RunLoginFlowAsync(syncExisting: true);
+
+    private async Task RunLoginFlowAsync(bool syncExisting)
     {
         if (_loginInProgress) return;
+        var mode = Mode;
+        var continuous = mode == LoginMode.Continuous;
+        var lastIndex = continuous && EndAccountBox.SelectedIndex > 0
+            ? EndAccountBox.SelectedIndex - 1 : DesktopAccounts.Numbers.Count - 1;
+        if (lastIndex < AccountComboBox.SelectedIndex)
+        {
+            SetStatus("結束帳號不能早於目前帳號，請重新選擇登入範圍。");
+            return;
+        }
 
         _loginInProgress = true;
-        PublishActionsButton.IsEnabled = false;
-        AccountComboBox.IsEnabled = false;
-        RunFlowButton.IsEnabled = false;
-        RunFlowButton.Content = "正在開啟瀏覽器…";
-        CopyStateButton.IsEnabled = false;
-        CopySecretNameButton.IsEnabled = false;
-        SetStatus("正在開啟獨立的登入瀏覽器，不會使用你目前正在看的視窗。");
+        _stopAfterCurrent = false;
+        StopBatchButton.IsVisible = continuous;
+        StopBatchButton.IsEnabled = true;
+        AccountComboBox.IsEnabled = LoginModeBox.IsEnabled = EndAccountBox.IsEnabled = false;
+        RunFlowButton.IsEnabled = AutoPublishActionsCheckBox.IsEnabled = false;
+        AliasListPanel.IsEnabled = false;
+        var token = _lifetimeCancellation.Token;
         try
         {
-            var copyStatus = await CopyAccountAsync();
-            await EnsurePlaywrightAsync(_lifetimeCancellation.Token);
-            var browser = await ChooseLoginBrowserAsync(_lifetimeCancellation.Token);
+            while (!token.IsCancellationRequested)
+            {
+                PublishActionsButton.IsEnabled = CopyStateButton.IsEnabled = CopySecretNameButton.IsEnabled = false;
+                if (!syncExisting)
+                {
+                    await CaptureLoginAsync(continuous, token);
+                    if (!continuous && AutoPublishActionsCheckBox.IsChecked != true) return;
+                }
+                syncExisting = false;
+                var completed = AccountNumber;
+                RunFlowButton.Content = "正在同步…";
+                if (!await PublishCurrentStateToActionsAsync() || token.IsCancellationRequested) return;
 
-            if (File.Exists(StateFile)) File.Delete(StateFile);
-            SetStatus($"正在開啟 {browser.DisplayName}。視窗出現後請完成 MiniMax 登入，再關閉該視窗。");
+                var next = AccountComboBox.SelectedIndex + 1;
+                while (continuous && next <= lastIndex && CopyAddress(DesktopAccounts.Numbers[next]).Length == 0)
+                    next++;
+                if (mode == LoginMode.Stay || _stopAfterCurrent || next > lastIndex)
+                {
+                    var message = _stopAfterCurrent ? "連續登入已停止。" :
+                        continuous ? "已完成所選範圍。" : next > lastIndex ? "這是最後一個帳號。" : "";
+                    SetStatus($"帳號 {completed:00} 已同步至 GitHub Actions。{message}");
+                    return;
+                }
+
+                AccountComboBox.SelectedIndex = next;
+                SetStatus($"帳號 {completed:00} 已同步至 GitHub Actions，已切換到帳號 {AccountNumber:00}。");
+                if (!continuous) return;
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (Exception exception)
+        {
+            SetStatus($"帳號 {AccountNumber:00} 流程已停止：{exception.Message}");
+            ResultText.Text = "本次登入未同步，請修正問題後重試。";
+        }
+        finally
+        {
+            _loginInProgress = false;
+            if (!token.IsCancellationRequested)
+            {
+                StopBatchButton.IsVisible = false;
+                PublishActionsButton.IsEnabled = CopyStateButton.IsEnabled = ExistingStateFile() is not null;
+                AccountComboBox.IsEnabled = LoginModeBox.IsEnabled = EndAccountBox.IsEnabled = true;
+                AutoPublishActionsCheckBox.IsEnabled = !continuous;
+                AliasListPanel.IsEnabled = RunFlowButton.IsEnabled = true;
+                RunFlowButton.Content = "開始登入並建立狀態";
+            }
+        }
+    }
+
+    private async Task CaptureLoginAsync(bool continuous, CancellationToken token)
+    {
+        RunFlowButton.Content = "正在開啟瀏覽器…";
+        var address = CopyAccount;
+        if (continuous && address.Length == 0)
+            throw new InvalidOperationException("請先設定起始帳號的別名或複製內容。");
+        var copyStatus = await CopyAccountAsync(continuous);
+        SetStatus($"帳號 {AccountNumber:00}：{copyStatus} 正在準備登入瀏覽器。");
+        await EnsurePlaywrightAsync(token);
+        var browser = await ChooseLoginBrowserAsync(token);
+        var pending = Path.Combine(_workspace, Path.GetRandomFileName());
+        try
+        {
             await RunProcessAsync(
                 NodeCommandPath("node"),
-                [Path.Combine(BundledLogin ?? Path.Combine(_workspace, "scripts"), "capture-login.mjs"), MiniMaxUrl, StateFile, browser.Channel ?? "chromium"],
+                [Path.Combine(BundledLogin ?? Path.Combine(_workspace, "scripts"), "capture-login.mjs"), MiniMaxUrl, pending, browser.Channel ?? "chromium"],
                 _workspace,
                 onOutputLine: line =>
                 {
@@ -88,48 +192,31 @@ public partial class MainWindow : Window
                     Dispatcher.UIThread.Post(() =>
                     {
                         RunFlowButton.Content = "請在瀏覽器完成登入，然後關閉視窗";
-                        StatusText.Text = $"{copyStatus} {browser.DisplayName} 已開啟。完成登入後請關閉該視窗。";
+                        SetStatus($"{copyStatus} {browser.DisplayName} 已開啟。完成登入後請關閉該視窗。");
                     });
                 },
-                cancellationToken: _lifetimeCancellation.Token);
-
-            if (!File.Exists(StateFile))
-                throw new InvalidOperationException("找不到登入狀態檔。請確認是在瀏覽器中登入完成後才關閉。\n");
-
-            ResultText.Text = $"已建立 {Path.GetFileName(StateFile)}。請按下「讀取並複製登入狀態」，再貼到 GitHub Secret：{SecretName}。";
-            StatusText.Text = "登入狀態檔已建立，等待你確認複製。";
-            CopyStateButton.IsEnabled = true;
-            if (AutoPublishActionsCheckBox.IsChecked == true)
-                await PublishCurrentStateToActionsAsync();
-        }
-        catch (OperationCanceledException) when (_lifetimeCancellation.IsCancellationRequested)
-        {
-            // Closing the tool must also close its browser/install child process.
-        }
-        catch (Exception exception)
-        {
-            StatusText.Text = $"流程未完成：{exception.Message}";
-            ResultText.Text = "沒有複製任何登入狀態。請修正問題後重新執行。";
+                cancellationToken: token);
+            token.ThrowIfCancellationRequested();
+            if (!File.Exists(pending)) throw new InvalidOperationException("未取得登入狀態。");
+            File.Move(pending, StateFile, overwrite: true);
         }
         finally
         {
-            _loginInProgress = false;
-            if (!_lifetimeCancellation.IsCancellationRequested)
-            {
-                PublishActionsButton.IsEnabled = ExistingStateFile() is not null;
-                AccountComboBox.IsEnabled = true;
-                RunFlowButton.Content = "開始登入並建立狀態";
-                RunFlowButton.IsEnabled = true;
-            }
+            File.Delete(pending);
         }
+        ResultText.Text = $"已建立 {Path.GetFileName(StateFile)}。可同步至 GitHub Actions 或讀取並複製登入狀態。";
+        SetStatus("登入狀態檔已建立。");
     }
 
-    private string CopyAccount => AccountCopy.Format(AccountAlias, _copyOverrides.GetValueOrDefault(AccountNumber));
+    private string CopyAddress(int number) =>
+        AccountCopy.Format(_accountAliases.GetValueOrDefault(number), _copyOverrides.GetValueOrDefault(number));
+
+    private string CopyAccount => CopyAddress(AccountNumber);
 
     private async void CopyAliasButton_OnClick(object? sender, RoutedEventArgs e) =>
         SetStatus(await CopyAccountAsync());
 
-    private async Task<string> CopyAccountAsync()
+    private async Task<string> CopyAccountAsync(bool required = false)
     {
         var alias = CopyAccount;
         if (string.IsNullOrWhiteSpace(alias)) return "未設定帳號，剪貼簿未變更。";
@@ -139,7 +226,7 @@ public partial class MainWindow : Window
             await clipboard.SetTextAsync(alias);
             return $"已複製帳號 {alias}。";
         }
-        catch (Exception exception)
+        catch (Exception exception) when (!required)
         {
             return $"複製帳號失敗：{exception.Message}";
         }
@@ -149,20 +236,6 @@ public partial class MainWindow : Window
     {
         if (Clipboard is { } clipboard) await clipboard.SetTextAsync(SecretName);
         StatusText.Text = $"已複製 {SecretName}。";
-    }
-
-    private async void PublishActionsButton_OnClick(object? sender, RoutedEventArgs e)
-    {
-        if (_loginInProgress) return;
-        RunFlowButton.IsEnabled = AccountComboBox.IsEnabled = false;
-        try
-        {
-            await PublishCurrentStateToActionsAsync();
-        }
-        finally
-        {
-            RunFlowButton.IsEnabled = AccountComboBox.IsEnabled = true;
-        }
     }
 
     private async void TriggerClaimButton_OnClick(object? sender, RoutedEventArgs e)
@@ -323,14 +396,14 @@ public partial class MainWindow : Window
         CopySecretNameButton.IsEnabled = true;
     }
 
-    private async Task PublishCurrentStateToActionsAsync()
+    private async Task<bool> PublishCurrentStateToActionsAsync()
     {
         var stateFile = ExistingStateFile();
         if (stateFile is null)
         {
             SetStatus($"找不到 {Path.GetFileName(StateFile)}。請重新執行登入流程。");
             PublishActionsButton.IsEnabled = false;
-            return;
+            return false;
         }
 
         var accountNumber = AccountNumber;
@@ -344,32 +417,21 @@ public partial class MainWindow : Window
             {
                 ResultText.Text = $"偵測到與帳號 {string.Join("、", duplicateAccounts.Select(number => number.ToString("00")))} 相同的登入狀態，未同步到 GitHub。";
                 SetStatus("請使用不同的 MiniMax 帳號重新登入後再建立狀態，避免重複簽到。");
-                return;
+                return false;
             }
 
             SetStatus($"正在安全寫入 GitHub Actions Secret：{SecretName}…");
             await _githubActions.PublishLoginStateAsync(accountNumber, encoded, accountName);
-            if (_lifetimeCancellation.IsCancellationRequested || AccountNumber != accountNumber) return;
+            if (_lifetimeCancellation.IsCancellationRequested || AccountNumber != accountNumber) return false;
 
-            if (AccountComboBox.SelectedIndex + 1 < DesktopAccounts.Numbers.Count)
-            {
-                AccountComboBox.SelectedIndex++;
-                SetStatus($"帳號 {accountNumber:00} 已同步至 GitHub Actions，已切換到帳號 {AccountNumber:00}。");
-            }
-            else
-            {
-                ResultText.Text = $"已更新 {SecretName} 和 {AccountNameVariable}。";
-                SetStatus($"帳號 {accountNumber:00} 已同步至 GitHub Actions，這是最後一個帳號。");
-            }
+            ResultText.Text = $"已更新 {SecretName} 和 {AccountNameVariable}。";
+            return true;
         }
         catch (Exception exception)
         {
             ResultText.Text = "登入狀態仍保留在這台電腦，尚未同步到 GitHub。可完成 GitHub CLI 登入後重試。";
             SetStatus($"GitHub Actions 同步失敗：{exception.Message}");
-        }
-        finally
-        {
-            PublishActionsButton.IsEnabled = ExistingStateFile() is not null;
+            return false;
         }
     }
 
