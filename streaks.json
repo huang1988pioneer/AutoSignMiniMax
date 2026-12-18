@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T09:16:27.830Z",
-  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/50263756614",
+  "generatedAt": "2026-12-18T11:02:19.468Z",
+  "runUrl": "https://github.com/huang1988pioneer/AutoSignMiniMax/actions/runs/50280134351",
   "title": "MiniMax Code daily check-in results",
   "accounts": [
     {
@@ -89,10 +89,10 @@
         "2026-12-10",
         "2026-12-11"
       ],
-      "currentPoints": 9607.394,
-      "remainingCredits": 9607.394,
+      "currentPoints": 6042.299,
+      "remainingCredits": 6042.299,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T09:15:33.255Z"
+      "finishedAt": "2026-12-18T11:00:59.738Z"
     },
     {
       "account": 2,
@@ -182,7 +182,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T09:15:55.877Z"
+      "finishedAt": "2026-12-18T11:01:24.877Z"
     },
     {
       "account": 3,
@@ -276,7 +276,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T09:15:45.808Z"
+      "finishedAt": "2026-12-18T11:01:35.426Z"
     },
     {
       "account": 4,
@@ -359,7 +359,7 @@
       "currentPoints": 12400,
       "remainingCredits": 12400,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T09:15:47.271Z"
+      "finishedAt": "2026-12-18T11:01:37.323Z"
     },
     {
       "account": 5,
@@ -444,7 +444,7 @@
       "currentPoints": 12400,
       "remainingCredits": 12400,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T09:15:49.995Z"
+      "finishedAt": "2026-12-18T11:01:37.667Z"
     },
     {
       "account": 6,
@@ -529,7 +529,7 @@
       "currentPoints": 0,
       "remainingCredits": 0,
       "siteStreak": null,
-      "finishedAt": "2026-12-18T09:16:17.946Z"
+      "finishedAt": "2026-12-18T11:01:56.915Z"
     },
     {
       "account": 7,
